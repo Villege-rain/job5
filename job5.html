@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线购物折扣网站</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .panel {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .panel h2 {
+            color: #2575fc;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        .clock-container {
+            background-color: #f8f9ff;
+            border: 1px solid #e0e7ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        #live-clock {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2575fc;
+            margin: 10px 0;
+        }
+        
+        #discount-info {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #2575fc;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 117, 252, 0.2);
+        }
+        
+        .result-container {
+            background-color: #f8f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #2575fc;
+        }
+        
+        .result-container h3 {
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+        
+        #order-details {
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        #order-details div {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e0e7ff;
+        }
+        
+        .dashboard-container {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th {
+            background-color: #2575fc;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9ff;
+        }
+        
+        tr:hover {
+            background-color: #f0f4ff;
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .discount-active {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .special-rule {
+            background-color: #fff8e1;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .special-rule h4 {
+            color: #ff9800;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>在线购物折扣网站</h1>
+        <p class="subtitle">享受多重折扣优惠，VIP客户专享特权</p>
+        <div id="welcome-message"></div>
+    </header>
+    
+    <div class="container">
+        <div class="panel">
+            <h2>🕐 当前时间与折扣状态</h2>
+            <div class="clock-container">
+                <p>当前时间：</p>
+                <div id="live-clock">00:00:00</div>
+                <div id="discount-info">正在检测折扣状态...</div>
+            </div>
+            
+            <div class="special-rule">
+                <h4>📌 小贴士：</h4>
+                <p>当前处于每小时前10分钟内且单笔购买数量≥5件时：在已经享受8.5折的基础上，再额外8折！</p>
+                <p>条件：时间折扣有效 && 购买数量 ≥ 5</p>
+                <p>效果：最终金额 = 最终金额 × 0.8</p>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>🛒 创建新订单</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="customerName">客户名称：</label>
+                    <input type="text" id="customerName" placeholder="请输入您的姓名" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">商品单价：</label>
+                    <input type="number" id="price" min="0.01" step="0.01" placeholder="请输入商品单价" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">购买数量：</label>
+                    <input type="number" id="quantity" min="1" step="1" placeholder="请输入购买数量" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="isVip">客户类型：</label>
+                    <select id="isVip">
+                        <option value="false">普通客户</option>
+                        <option value="true">VIP客户</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="isUrgent">是否加急：</label>
+                    <select id="isUrgent">
+                        <option value="false">普通发货</option>
+                        <option value="true">加急发货 (+10%)</option>
+                    </select>
+                </div>
+                
+                <button type="button" id="add-order">添加订单</button>
+            </form>
+            
+            <div class="result-container">
+                <h3>订单详情</h3>
+                <div id="order-details">
+                    <p>请填写订单信息并点击"添加订单"按钮</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-container panel">
+        <h2>📊 卖家成交历史记录</h2>
+        <div id="dashboard">
+            <p>暂无订单记录</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>在线购物折扣网站 &copy; 2023 | 本网页每小时前10分钟有85折优惠</p>
+    </div>
+
+    <script>
+        // 第一个方面：使用document.write()方法显示折扣信息
+        document.write("<div style='background:#e8f4ff; padding:15px; margin-bottom:20px; border-radius:8px; border-left:5px solid #2575fc;'>");
+        document.write("<h3 style='color:#2575fc; margin-top:0;'>购物提示</h3>");
+        document.write("<p>本购物网站提供多重折扣：</p>");
+        document.write("<ul style='margin-bottom:0;'>");
+        document.write("<li><strong>VIP客户</strong>享受<strong>9折</strong>优惠</li>");
+        document.write("<li><strong>加急服务</strong>需支付<strong>10%</strong>的加急费</li>");
+        document.write("<li><strong>每小时前10分钟</strong>下单可享<strong>85折</strong>时间折扣</li>");
+        document.write("</ul>");
+        document.write("</div>");
+        
+        // 第二个方面：创建模拟时钟和折扣判断
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const day = now.getDate();
+            const month = now.getMonth() + 1; // 月份从0开始
+            const year = now.getFullYear();
+            const dayOfWeek = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+            
+            // 更新时间显示
+            document.getElementById('live-clock').innerHTML = 
+                `${year}年${month}月${day}日 星期${dayOfWeek} ${hours}:${minutes}:${seconds}`;
+            
+            // 判断是否在每小时前10分钟
+            const currentMinute = now.getMinutes();
+            const discountInfo = document.getElementById('discount-info');
+            
+            if (currentMinute < 10) {
+                discountInfo.innerHTML = `💰 当前时间折扣：<span class="discount-active">85折优惠进行中</span> (${10-currentMinute}分钟后结束)`;
+                discountInfo.style.color = "#2ecc71";
+            } else {
+                discountInfo.innerHTML = `⏰ 当前无时间折扣，每小时前10分钟可享85折优惠`;
+                discountInfo.style.color = "#e74c3c";
+            }
+        }
+        
+        // 初始化时钟并每秒更新
+        updateClock();
+        setInterval(updateClock, 1000);
+        
+        // 第三个方面：数据验证函数
+        function validateForm(customerName, price, quantity) {
+            let isValid = true;
+            let errorMessage = "";
+            
+            // 验证客户名称不能为空
+            if (!customerName || customerName.trim() === "") {
+                isValid = false;
+                errorMessage += "客户名称不能为空！\n";
+            }
+            
+            // 验证商品单价必须是大于0的数字
+            if (isNaN(price) || price <= 0) {
+                isValid = false;
+                errorMessage += "商品单价必须是大于0的数字！\n";
+            }
+            
+            // 验证数量必须是大于0的整数
+            if (!Number.isInteger(quantity) || quantity <= 0) {
+                isValid = false;
+                errorMessage += "数量必须是大于0的整数！\n";
+            }
+            
+            if (!isValid) {
+                alert(errorMessage);
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // 存储所有订单历史
+        let allOrders = [];
+        
+        // 第四个方面：计算折扣和加价
+        function calculateOrder() {
+            // 获取表单数据
+            const customerName = document.getElementById('customerName').value.trim();
+            const price = parseFloat(document.getElementById('price').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const isVip = document.getElementById('isVip').value === 'true';
+            const isUrgent = document.getElementById('isUrgent').value === 'true';
+            
+            // 数据验证
+            if (!validateForm(customerName, price, quantity)) {
+                return;
+            }
+            
+            // 获取当前时间分钟
+            const now = new Date();
+            const minute = now.getMinutes();
+            const hitTimeDiscount = minute < 10; // 前10分钟有时间折扣
+            
+            // ① 正常总价
+            const baseTotal = price * quantity;
+            
+            // ② VIP折扣
+            let afterVip = baseTotal;
+            if (isVip) {
+                afterVip = baseTotal * 0.9;
+            }
+            
+            // ③ 加急费
+            let afterUrgent = afterVip;
+            if (isUrgent) {
+                afterUrgent = afterVip * 1.1;
+            }
+            
+            // ④ 时间折扣
+            let finalTotal = afterUrgent;
+            if (hitTimeDiscount) {
+                finalTotal = afterUrgent * 0.85;
+            }
+            
+            // 学号末位5的特殊规则：当前处于每小时前10分钟内且单笔购买数量≥5件时
+            // 在已经享受8.5折的基础上，再额外8折
+            if (hitTimeDiscount && quantity >= 5) {
+                finalTotal = finalTotal * 0.8;
+            }
+            
+            // 确保最终价格不为负数
+            if (finalTotal < 0) {
+                finalTotal = 0;
+            }
+            
+            // ⑤ 显示计算结果
+            const orderDetails = document.getElementById('order-details');
+            let tipsHtml = "";
+            
+            tipsHtml += `<div><strong>客户名称：</strong>${customerName}</div>`;
+            tipsHtml += `<div><strong>商品单价：</strong>¥${price.toFixed(2)}</div>`;
+            tipsHtml += `<div><strong>购买数量：</strong>${quantity}</div>`;
+            tipsHtml += `<div><strong>客户类型：</strong>${isVip ? 'VIP客户' : '普通客户'}</div>`;
+            tipsHtml += `<div><strong>发货方式：</strong>${isUrgent ? '加急发货' : '普通发货'}</div>`;
+            tipsHtml += `<div><strong>下单时间：</strong>${now.toLocaleString()} (分钟: ${minute})</div>`;
+            tipsHtml += `<hr style="margin:10px 0; border-color:#eee;">`;
+            tipsHtml += `<div><strong>基础总价：</strong>¥${baseTotal.toFixed(2)}</div>`;
+            
+            if (isVip) {
+                tipsHtml += `<div><strong>VIP折扣后：</strong>¥${afterVip.toFixed(2)} <span class="highlight">(9折)</span></div>`;
+            }
+            
+            if (isUrgent) {
+                tipsHtml += `<div><strong>加急费用后：</strong>¥${afterUrgent.toFixed(2)} <span class="highlight">(+10%)</span></div>`;
+            }
+            
+            if (hitTimeDiscount) {
+                tipsHtml += `<div><strong>时间折扣后：</strong>¥${(afterUrgent * 0.85).toFixed(2)} <span class="discount-active">(85折)</span></div>`;
+            }
+            
+            // 显示学号末位5的特殊折扣
+            if (hitTimeDiscount && quantity >= 5) {
+                tipsHtml += `<div><strong>数量折扣后：</strong>¥${finalTotal.toFixed(2)} <span class="discount-active">(额外8折)</span></div>`;
+            }
+            
+            tipsHtml += `<div style="font-size:1.2rem; padding-top:10px; color:#2575fc;"><strong>最终金额：¥${finalTotal.toFixed(2)}</strong></div>`;
+            
+            orderDetails.innerHTML = tipsHtml;
+            
+            // 保存订单记录
+            const orderRecord = {
+                customerName,
+                price,
+                quantity,
+                isVip,
+                isUrgent,
+                minute,
+                hitTimeDiscount,
+                baseTotal,
+                afterVip,
+                afterUrgent,
+                finalTotal,
+                timestamp: now.toLocaleString()
+            };
+            
+            allOrders.push(orderRecord);
+            
+            // 更新卖家仪表盘
+            renderDashboard();
+        }
+        
+        // 第五个方面：实现卖家浏览成交历史
+        function renderDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            
+            if (allOrders.length === 0) {
+                dashboard.innerHTML = "<p>暂无订单记录</p>";
+                return;
+            }
+            
+            let tableHtml = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>客户名称</th>
+                            <th>商品单价</th>
+                            <th>数量</th>
+                            <th>客户类型</th>
+                            <th>发货方式</th>
+                            <th>下单时间</th>
+                            <th>最终金额</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            allOrders.forEach((order, index) => {
+                tableHtml += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${order.customerName}</td>
+                        <td>¥${order.price.toFixed(2)}</td>
+                        <td>${order.quantity}</td>
+                        <td>${order.isVip ? '<span style="color:#e74c3c;">VIP</span>' : '普通'}</td>
+                        <td>${order.isUrgent ? '<span style="color:#e67e22;">加急</span>' : '普通'}</td>
+                        <td>${order.timestamp}</td>
+                        <td class="highlight">¥${order.finalTotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            // 计算总计
+            const totalAmount = allOrders.reduce((sum, order) => sum + order.finalTotal, 0);
+            const totalQuantity = allOrders.reduce((sum, order) => sum + order.quantity, 0);
+            
+            tableHtml += `
+                    </tbody>
+                    <tfoot>
+                        <tr style="background-color:#f8f9ff; font-weight:bold;">
+                            <td colspan="3">总计</td>
+                            <td>${totalQuantity}件</td>
+                            <td colspan="3">${allOrders.length}笔订单</td>
+                            <td class="highlight">¥${totalAmount.toFixed(2)}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p style="margin-top:15px; color:#666;">共 ${allOrders.length} 笔订单，成交总额：<span class="highlight">¥${totalAmount.toFixed(2)}</span></p>
+            `;
+            
+            dashboard.innerHTML = tableHtml;
+        }
+        
+        // 绑定按钮事件
+        document.getElementById('add-order').addEventListener('click', calculateOrder);
+        
+        // 初始渲染卖家仪表盘
+        renderDashboard();
+        
+        // 页面加载完成后的欢迎信息
+        window.onload = function() {
+            const welcomeMsg = document.getElementById('welcome-message');
+            const hour = new Date().getHours();
+            let greeting = "";
+            
+            if (hour < 6) greeting = "深夜好";
+            else if (hour < 12) greeting = "上午好";
+            else if (hour < 14) greeting = "中午好";
+            else if (hour < 18) greeting = "下午好";
+            else greeting = "晚上好";
+            
+            welcomeMsg.innerHTML = `<p style="margin-top:10px; font-size:1.1rem;">${greeting}！欢迎来到在线购物折扣网站，请享受您的购物时光。</p>`;
+        };
+    </script>
+</body>
+</html>
